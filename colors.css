@@ -1,7 +1,19 @@
-[data-foundation-github-token="keyword"] { color: var(--fgColor-prettylights-syntax-keyword, var(--color-prettylights-syntax-keyword, #ff7b72)) !important; }
-[data-foundation-github-token="type"] { color: var(--fgColor-prettylights-syntax-variable, var(--color-prettylights-syntax-variable, #ffa657)) !important; }
-[data-foundation-github-token="string"] { color: var(--fgColor-prettylights-syntax-string, var(--color-prettylights-syntax-string, #a5d6ff)) !important; }
-[data-foundation-github-token="comment"] { color: var(--fgColor-prettylights-syntax-comment, var(--color-prettylights-syntax-comment, #8b949e)) !important; }
-[data-foundation-github-token="number"] { color: var(--fgColor-prettylights-syntax-constant, var(--color-prettylights-syntax-constant, #79c0ff)) !important; }
+[data-foundation-github-token="keyword"] {
+  color: var(--fgColor-prettylights-syntax-keyword, var(--color-prettylights-syntax-keyword, #ff7b72)) !important;
+}
+[data-foundation-github-token="type"] {
+  color: var(--fgColor-prettylights-syntax-variable, var(--color-prettylights-syntax-variable, #ffa657)) !important;
+}
+[data-foundation-github-token="string"] {
+  color: var(--fgColor-prettylights-syntax-string, var(--color-prettylights-syntax-string, #a5d6ff)) !important;
+}
+[data-foundation-github-token="comment"] {
+  color: var(--fgColor-prettylights-syntax-comment, var(--color-prettylights-syntax-comment, #8b949e)) !important;
+}
+[data-foundation-github-token="number"] {
+  color: var(--fgColor-prettylights-syntax-constant, var(--color-prettylights-syntax-constant, #79c0ff)) !important;
+}
 [data-foundation-github-token="attribute"],
-[data-foundation-github-token="function"] { color: var(--fgColor-prettylights-syntax-entity, var(--color-prettylights-syntax-entity, #d2a8ff)) !important; }
+[data-foundation-github-token="function"] {
+  color: var(--fgColor-prettylights-syntax-entity, var(--color-prettylights-syntax-entity, #d2a8ff)) !important;
+}

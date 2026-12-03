@@ -9,7 +9,7 @@ A Chrome extension that highlights Foundation Lang source files and Markdown cod
 3. Click **Load unpacked** and select the folder containing `manifest.json`.
 4. Refresh the GitHub tab.
 
-The extension highlights `.fn` files automatically. It also recognizes fenced code blocks marked `foundation`, `foundation-lang` or `fn`, and detects common Foundation syntax in unlabeled blocks. Use **Highlight this page** from the toolbar if Chrome grants the extension access only on click.
+The extension highlights `.fn` files automatically. For Markdown code fences, use `foundation`, `foundation-lang` or `fn`. The extension also recognizes common Foundation syntax in unlabeled blocks. Use **Highlight this page** from the toolbar if Chrome grants the extension access only on click.
 
 ## License
 

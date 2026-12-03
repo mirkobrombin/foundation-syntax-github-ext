@@ -1,7 +1,6 @@
 (() => {
   if (globalThis.foundationGitHubRefresh) return globalThis.foundationGitHubRefresh();
 
-  const palette = ["keyword", "type", "string", "comment", "number", "attribute", "function"];
   const keywords = new Set([
     "package import as extern struct service methods enum state_machine pipeline saga",
     "contract attribute implements extends delegate fn ctor action task unsafe spawn",
@@ -22,7 +21,13 @@
     `.highlight-source-${language}`,
     `.language-${language}`,
   ]).join(",");
-  const codeCell = "[data-testid='code-cell'], .react-file-line, td.blob-code-inner";
+  const codeRows = [
+    "[data-testid='code-cell']",
+    ".react-code-line-contents",
+    ".react-file-line",
+    "td.blob-code-inner",
+  ];
+  const tokenGroups = ["comment", "string", "attribute", "number"];
   const marked = "data-foundation-github-token";
   const painted = new WeakMap();
 
@@ -49,7 +54,7 @@
   }
 
   function tokenKind(groups, previousWord) {
-    if (!groups.word) return palette.find(name => groups[name] !== undefined);
+    if (!groups.word) return tokenGroups.find(kind => groups[kind] !== undefined);
     if (keywords.has(groups.word)) return "keyword";
     if (/^(fn|ctor|action)$/.test(previousWord)) return "function";
     return types.test(groups.word) ? "type" : "";
@@ -114,13 +119,19 @@
   function refresh() {
     pending = false;
     let path = location.pathname;
-    try { path = decodeURIComponent(path); } catch { /* Use the encoded path. */ }
+    try {
+      path = decodeURIComponent(path);
+    } catch {
+      // Keep the encoded path.
+    }
     let rows = 0;
     const isFoundationFile = /^\/[^/]+\/[^/]+\/blob\/.+\.fn$/i.test(path);
     if (isFoundationFile) {
-      const cells = [...document.querySelectorAll(codeCell)];
-      const wrappers = [...document.querySelectorAll(".react-code-line-contents, .react-file-line")];
-      const lines = cells.length ? cells : wrappers;
+      let lines = [];
+      for (const selector of codeRows) {
+        lines = [...document.querySelectorAll(selector)];
+        if (lines.length) break;
+      }
       rows = lines.length;
       if (rows) color(lines, path);
       else {
@@ -137,8 +148,7 @@
       if (label || pre.closest(".markdown-body")) color([pre.querySelector(":scope > code") || pre], path, !label);
     }
     const colored = document.querySelectorAll(`[${marked}]`);
-    const owners = new Set([...colored].map(token =>
-      token.closest(`${codeCell}, .react-code-line-contents, pre`)));
+    const owners = new Set([...colored].map(token => token.closest(`${codeRows.join(", ")}, pre`)));
     const result = { blocks: owners.size, tokens: colored.length, rows, isFoundationFile };
     const status = JSON.stringify(result);
     if (document.documentElement.dataset.foundationGithubStatus !== status) {
